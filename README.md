@@ -71,3 +71,7 @@ export default defineConfig([
   },
 ])
 ```
+
+About The  Shopping Cart Project
+
+It is a simple shopping project that displays list of products including their quantities and prices. The products can be added to the cart updated and deleted. This project was built with react and typescript, and the react useReducer was used to manage the functions while the react useContext was used to manage the data. This is a simple but complex web app that showcases diiferent react skills.
