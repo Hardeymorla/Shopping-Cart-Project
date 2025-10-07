@@ -1,0 +1,50 @@
+import { createContext, useState, type ReactElement } from "react"
+
+export type ProductType = {
+    sku: string,
+    name: string,
+    price: number,
+}
+
+const initState: ProductType[] = [
+    {
+        "sku": "item0001",
+        "name": "Widget",
+        "price": 9.99
+    },
+    {
+        "sku": "item0002",
+        "name": "Premium Widget",
+        "price": 19.99
+    },
+    {
+        "sku": "item0003",
+        "name": "Deluxe Widget",
+        "price": 29.99
+    }
+]
+
+export type useProductContextType = {
+    products: ProductType[]
+}
+
+const initContextState: useProductContextType = {
+    products: []
+}
+
+const productsContext = createContext<useProductContextType>(initContextState)
+
+type ChildrenTYpe = {
+    children?: ReactElement | ReactElement[]
+}
+
+export const ProductsProvider = ({children}: ChildrenTYpe): ReactElement => {
+    const [products, setProducts] = useState<ProductType[]>(initState)
+    return (
+        <productsContext.Provider value={{products}}>
+            {children}
+        </productsContext.Provider>
+    )
+}
+
+export default productsContext
